@@ -51,6 +51,9 @@ body.entered #muBtn{display:inline-flex}
 
 /* ---------- walk-in: scroll plays the Kalupur video ---------- */
 #walk{position:relative;height:400vh}
+.skip-walk{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));z-index:6;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(245,217,150,.6);background:rgba(20,5,7,.6);color:#f6dfa6;font:600 14px/1 "Cormorant Garamond","Noto Serif Gujarati",serif;letter-spacing:.06em;cursor:pointer;transition:opacity .4s,transform .4s}
+.skip-walk:active{transform:scale(.96)}
+.skip-walk.gone{opacity:0;pointer-events:none;transform:translateY(8px)}
 #walk .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1a0c08 url(real/flow/md/f000.webp) center/cover no-repeat}
 #film{position:absolute;inset:-6%;width:112%;height:112%;display:block;transform-origin:50% 55%;will-change:transform}
 #dust{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
@@ -483,6 +486,7 @@ html[lang=gu] .ri-s{font-size:clamp(15px,4vw,18px)}
     <canvas id="dust" aria-hidden="true"></canvas>
     <div class="shade" aria-hidden="true"></div>
     <div class="shade full" id="shadeFull" aria-hidden="true"></div>
+    <button type="button" class="skip-walk" id="skipWalk" data-t="skip"></button>
 
     <div class="ov ov-top" data-a=".02" data-b=".26" data-hold="start">
       <p class="greet">|| શ્રી સ્વામિનારાયણ ||</p>
@@ -754,10 +758,10 @@ const T = {
 
 Object.assign(T.en, { enEy: "A special invitation, just for you", enHint: "Scroll to open it", seal: "D · H",
   icLine: "Together with our families, we request the pleasure of your presence and blessings",
-  riEy: "Sacred rituals", riH: "Seven Pheras, Seven Vows" });
+  riEy: "Sacred rituals", riH: "Seven Pheras, Seven Vows", skip: "Skip intro ›" });
 Object.assign(T.gu, { enEy: "આપના માટે એક ખાસ આમંત્રણ", enHint: "ખોલવા માટે સ્ક્રોલ કરો", seal: "દી · હિ",
   icLine: "સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા આપને ભાવભર્યું નિમંત્રણ",
-  riEy: "લગ્નની પવિત્ર વિધિઓ", riH: "સાત ફેરા, સાત વચન" });
+  riEy: "લગ્નની પવિત્ર વિધિઓ", riH: "સાત ફેરા, સાત વચન", skip: "આગળ વધો ›" });
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -954,12 +958,15 @@ addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tg
     s3raf = Math.abs(tgtTX - tiltX) + Math.abs(tgtTY - tiltY) > .004 ? requestAnimationFrame(step) : 0; }); }, { passive: true });
 addEventListener('pointerdown', e => { if (e.target.closest('#scratch')) scratching = true; }, { passive: true });
 addEventListener('pointerup', () => { scratching = false; }, { passive: true });
+const skipWalk = $('#skipWalk');
+skipWalk.addEventListener('click', () => { const e = document.getElementById('envelope'); scrollTo({ top: e.offsetTop, behavior: 'instant' }); });
 function onScroll(){
   const r = walk.getBoundingClientRect(), span = walk.offsetHeight - innerHeight;
   walkP = Math.min(1, Math.max(0, -r.top / span));
   tgtF = walkP * (frames.length - 1);
   if (REDUCE) curF = tgtF;
   wbar.style.transform = `scaleX(${walkP})`;
+  skipWalk.classList.toggle('gone', walkP > .9);
   shadeFull.style.opacity = Math.max(0, (walkP - .74) / .2).toFixed(3);
   { const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }; walk.style.setProperty('--lb', (sm((walkP - .2) / .12) * (1 - sm((walkP - .9) / .1))).toFixed(3)); }
   cue.classList.toggle('on', walkP > .02 && walkP < .97);
