@@ -191,6 +191,8 @@ main{padding-bottom:110px}
   .sheet .foot .btn{flex:1;padding:12px}
 }
 .flbl{font-size:15px;font-weight:600;color:var(--muted)}
+.morecat{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--sunk)}
+.chip[aria-pressed="true"]{background:var(--mehndi);border-color:var(--mehndi);color:var(--kumkum-ink)}
 .catpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .cpk{font:inherit;font-size:14px;font-weight:600;line-height:1.25;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);cursor:pointer;min-height:44px;text-align:left}
 .cpk[aria-pressed="true"]{background:var(--kumkum);border-color:var(--kumkum);color:var(--kumkum-ink)}
@@ -278,7 +280,7 @@ const GU = {
 "Total budget":"કુલ બજેટ","Paid to":"કોને ચૂકવ્યા","Payment":"ચૂકવણી","Part paid":"થોડા ચૂકવ્યા","Not paid yet":"હજુ નથી ચૂકવ્યા","Save":"સેવ કરો","Enter the amount.":"રકમ લખો.","Pick a category.":"પ્રકાર પસંદ કરો.","Choose (optional, else Other)":"પસંદ કરો (ખાલી રાખો તો અન્ય)","Shared family book":"પરિવારનો સહિયારો હિસાબ","Enter the family code to open the shared book.":"સહિયારો હિસાબ ખોલવા પરિવાર કોડ લખો.","Family code":"પરિવાર કોડ","Family PIN":"પરિવાર PIN","Yes":"હા","No, go back":"ના, પાછા જાઓ","Delete this?":"આ કાઢી નાખવું છે?","This cannot be undone.":"પછી પાછું નહીં આવે.","Yes, delete":"હા, કાઢો","Save these changes?":"આ ફેરફાર સેવ કરવા છે?","Yes, save":"હા, સેવ કરો","paid":"ચૂકવેલ","Wrong PIN. Check it with Deep.":"ખોટો PIN. દીપ પાસેથી તપાસો.","Enter the 4-digit family PIN to open the shared book.":"સહિયારો હિસાબ ખોલવા 4 આંકડાનો પરિવાર PIN લખો.","Type the 4 digits of the family PIN.":"પરિવાર PIN ના 4 આંકડા લખો.","Too many wrong PINs. Try again in 10 minutes.":"ઘણી વાર ખોટો PIN. 10 મિનિટ પછી ફરી પ્રયત્ન કરો.","No family book has that PIN. Check it with Deep.":"આ PIN નો કોઈ હિસાબ નથી. દીપ પાસેથી તપાસો.","Could not connect. Check the internet and try again.":"જોડાઈ શકાયું નહીં. ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો.","Copy PIN":"PIN કૉપિ","Share this PIN with family on WhatsApp. Anyone with it can see and add entries.":"આ PIN પરિવારને WhatsApp પર મોકલો. PIN હોય તે બધા જોઈ અને ઉમેરી શકે.","Only Deep needs to start the book once. Everyone else types the PIN Deep sends.":"હિસાબ ફક્ત દીપે એક જ વાર શરૂ કરવાનો છે. બાકી બધા દીપે મોકલેલો PIN લખે.","Open book":"હિસાબ ખોલો","Start a new family book":"નવો પરિવાર હિસાબ શરૂ કરો","That code is too short. Check it and try again.":"કોડ બહુ ટૂંકો છે. તપાસીને ફરી લખો.","Only Deep needs to start the book once. Everyone else types the code Deep sends.":"હિસાબ ફક્ત દીપે એક જ વાર શરૂ કરવાનો છે. બાકી બધા દીપે મોકલેલો કોડ લખે.","Live":"ચાલુ","Offline, will sync":"ઓફલાઇન, પછી સિંક થશે","Connecting…":"જોડાય છે…","Sync error":"સિંકમાં ભૂલ","Share this code with family on WhatsApp. Anyone with it can see and add entries.":"આ કોડ પરિવારને WhatsApp પર મોકલો. કોડ હોય તે બધા જોઈ અને ઉમેરી શકે.","Send on WhatsApp":"WhatsApp પર મોકલો","Copy code":"કોડ કૉપિ","Leave this book on this phone":"આ ફોન પરથી હિસાબ છોડો","Upload this phone's earlier entries":"આ ફોનની જૂની નોંધો ઉપલોડ કરો","Uploaded":"ઉપલોડ થયું","Everyone sees the same entries and history.":"બધાને એક જ નોંધો અને ઇતિહાસ દેખાય છે.","History":"ઇતિહાસ","Who is using this phone?":"આ ફોન કોણ વાપરે છે?","Your name is saved on this phone and shown next to every entry you add, change or delete.":"તમારું નામ આ ફોનમાં સેવ થશે અને તમે ઉમેરો, બદલો કે કાઢો તે દરેક નોંધ સાથે દેખાશે.","Your name":"તમારું નામ","Continue":"આગળ વધો","Enter your name.":"તમારું નામ લખો.","added":"ઉમેર્યું","edited":"બદલ્યું","deleted":"કાઢી નાખ્યું","marked paid":"ચૂકવેલ કર્યું","by":"દ્વારા","Everyone":"બધા","No history yet. Every add, change and delete will show here with the name of who did it.":"હજુ કોઈ ઇતિહાસ નથી. દરેક ઉમેરો, ફેરફાર અને કાઢવાનું અહીં કરનારના નામ સાથે દેખાશે.","You are":"તમે છો","Change name":"નામ બદલો","History (.csv)":"ઇતિહાસ (.csv)","Added by":"ઉમેરનાર","was":"પહેલાં","Total expense":"કુલ ખર્ચ","of total":"કુલમાંથી","Nothing added yet":"હજુ કંઈ ઉમેર્યું નથી","tap a category to see its expenses":"પ્રકાર પર ટેપ કરી તેના ખર્ચ જુઓ","Entries":"નોંધ","Share":"હિસ્સો","No expenses yet.":"હજુ કોઈ ખર્ચ નથી.","Booked so far":"અત્યાર સુધી નક્કી","Paid":"ચૂકવેલ","Still to pay":"બાકી ચૂકવણી","Chandlo received":"મળેલ ચાંદલો",
 "set per category below":"નીચે દરેક પ્રકાર મુજબ","Type budgets in the table below":"નીચેના કોઠામાં બજેટ લખો","left in budget":"બજેટમાં બાકી","over budget":"બજેટ કરતાં વધુ",
 "expenses":"ખર્ચ","of booked":"નક્કી કરેલમાંથી","Nothing booked yet":"હજુ કંઈ નક્કી નથી","overdue":"મુદત વીતી","see the list":"યાદી જુઓ",
-"By category":"પ્રકાર મુજબ","type a budget, it saves as you go":"બજેટ લખો, આપોઆપ સેવ થશે","Category":"પ્રકાર","Budget (₹)":"બજેટ (₹)","Booked":"નક્કી",
+"By category":"પ્રકાર મુજબ","type a budget, it saves as you go":"બજેટ લખો, આપોઆપ સેવ થશે","Category":"પ્રકાર","Pick a closer category":"વધુ ચોક્કસ પ્રકાર પસંદ કરો","Keep as Other":"અન્ય જ રાખો","Or type a new category":"અથવા નવો પ્રકાર લખો","e.g. Fireworks":"જેમ કે ફટાકડા","It will be saved and shown in the list next time.":"તે સેવ થશે અને હવે પછી યાદીમાં દેખાશે.","Budget (₹)":"બજેટ (₹)","Booked":"નક્કી",
 "To pay":"બાકી","Left / over":"બચત / વધારો","Used":"વપરાયેલ","no budget":"બજેટ નથી","Total":"કુલ","Who is paying":"કોણ ચૂકવે છે","by side":"પક્ષ મુજબ","due":"બાકી",
 "Next payments due":"આગામી ચૂકવણી","Nothing pending. Every booked expense is paid.":"કંઈ બાકી નથી. બધા ખર્ચ ચૂકવાઈ ગયા છે.",
 "Overdue":"મુદત વીતી","Advance paid":"એડવાન્સ આપેલ","Pending":"બાકી",
@@ -314,7 +316,7 @@ const GU = {
 "Replace everything here with the backup?":"અહીંની બધી નોંધો બેકઅપથી બદલવી છે?","Replace":"બદલો","Backup restored":"બેકઅપ પાછું આવ્યું","That file is not a Lagna Hisaab backup.":"આ ફાઇલ લગ્ન હિસાબનું બેકઅપ નથી."
 };
 const T = s => (lang === "gu" && GU[s]) || s;
-const GU_CATS = {venue:"સ્થળ / ફાર્મ / પાર્ટી પ્લોટ",catering:"રસોઈ અને ગુજરાતી થાળી",decor:"મંડપ અને શણગાર",pandit:"ગોરજી / મહારાજ અને પૂજા સામગ્રી",music:"ઢોલ, બેન્ડ, DJ અને ગરબા ગાયક",photo:"ફોટોગ્રાફી અને વિડિયો",clothes:"કપડાં (પાનેતર, ઘરચોળું, શેરવાની)",jewellery:"દાગીના અને સોનું",beauty:"મેકઅપ, મહેંદી અને પીઠી",stationery:"કંકોત્રી અને છાપકામ",gifts:"ભેટ, મામેરું અને રિટર્ન ગિફ્ટ",transport:"વાહન (જાન બસ, ઘોડી, ગાડી)",stay:"મહેમાન રહેઠાણ અને સરભરા",other:"અન્ય"};
+const GU_CATS = {venue:"સ્થળ / ફાર્મ / પાર્ટી પ્લોટ",catering:"રસોઈ અને ગુજરાતી થાળી",decor:"મંડપ અને શણગાર",pandit:"ગોરજી / મહારાજ અને પૂજા સામગ્રી",music:"ઢોલ, બેન્ડ, DJ અને ગરબા ગાયક",photo:"ફોટોગ્રાફી અને વિડિયો",clothes:"કપડાં (પાનેતર, ઘરચોળું, શેરવાની)",jewellery:"દાગીના અને સોનું",beauty:"મેકઅપ, મહેંદી અને પીઠી",stationery:"કંકોત્રી અને છાપકામ",gifts:"ભેટ, મામેરું અને રિટર્ન ગિફ્ટ",transport:"વાહન (જાન બસ, ઘોડી, ગાડી)",stay:"મહેમાન રહેઠાણ અને સરભરા",lights:"લાઇટિંગ અને લાઇટ ડેકોરેશન",parchuran:"પરચુરણ",other:"અન્ય"};
 const cname = c => (lang === "gu" && c.gu) ? c.gu : c.en;
 const inFrame = (() => { try { return window.self !== window.top; } catch(e) { return true; } })();
 
@@ -338,8 +340,29 @@ const DEFAULT_CATEGORIES = [
   ["gifts","Gifts, Mameru & return gifts"],
   ["transport","Transport (Jaan bus, ghodi, cars)"],
   ["stay","Guest stay & hospitality"],
+  ["lights","Lighting & light decoration"],
+  ["parchuran","Parchuran (small misc. items)"],
   ["other","Other"]
 ];
+// Shown when someone picks "Other": pick one of these (or type a new one) and it becomes a real category
+const EXTRA_CATS = [
+  ["farsan","Farsan & mithai","ફરસાણ અને મીઠાઈ"],
+  ["flowers","Flowers & garlands","ફૂલ અને હાર"],
+  ["varghodo","Fuleku & varghodo","ફુલેકું અને વરઘોડો"],
+  ["fireworks","Fireworks","આતશબાજી / ફટાકડા"],
+  ["tent","Tent, chairs & furniture","ટેન્ટ, ખુરશી અને ફર્નિચર"],
+  ["sound","Sound & generator","સાઉન્ડ અને જનરેટર"],
+  ["shopping","Shopping","ખરીદી"]
+];
+const CORE_CAT_IDS = DEFAULT_CATEGORIES.map(c => c[0]).filter(id => id !== "lights" && id !== "parchuran");
+function insertCat(list, c){ const i = list.findIndex(x => x.id === "other"); if (i < 0) list.push(c); else list.splice(i, 0, c); return c; }
+// adds Lighting and Parchuran once to books made before they existed (returns true if it changed anything)
+function addNewDefaultCats(s){
+  if (s.settings && s.settings.cats2) return false;
+  ["lights","parchuran"].forEach(id => { if (!s.categories.some(c => c.id === id)) insertCat(s.categories, {id, en:DEFAULT_CATEGORIES.find(c => c[0] === id)[1], gu:GU_CATS[id], budget:0}); });
+  s.settings = Object.assign({}, s.settings, {cats2:true});
+  return true;
+}
 
 function freshState(){
   return {version:2, sample:false, settings:{bride:"Hinal", groom:"Deep", date:"2027-01-28"},
@@ -377,7 +400,7 @@ function load(){
 function normalize(p){
   const base = freshState();
   let cats = Array.isArray(p.categories) && p.categories.length ? p.categories.map(c => Object.assign({budget:0, gu:GU_CATS[c.id]||""}, c)) : base.categories;
-  return {
+  const out = {
     version:2, sample:!!p.sample,
     settings:Object.assign(base.settings, p.settings||{}),
     categories: cats,
@@ -385,6 +408,8 @@ function normalize(p){
     vyavhar: (p.vyavhar||[]).map(x => Object.assign({id:uid(),notes:"",item:""}, x, {amount:+x.amount||0})),
     history: Array.isArray(p.history) ? p.history : []
   };
+  addNewDefaultCats(out);
+  return out;
 }
 let saveWarned = false;
 function save(){
@@ -456,7 +481,7 @@ async function startCloud(){
     book().collection("expenses").onSnapshot({includeMetadataChanges:true}, q => { state.expenses = q.docs.map(d => d.data()); meta(q); afterRemote(); }, onCloudErr);
     book().collection("history").onSnapshot(q => { state.history = q.docs.map(d => d.data()).sort((a,b) => (a.at||"").localeCompare(b.at||"")); afterRemote(); }, onCloudErr);
     book().collection("meta").doc("book").onSnapshot(d => {
-      if (d.exists) { const m = d.data(); if (Array.isArray(m.categories) && m.categories.length) state.categories = m.categories; if (m.settings) state.settings = Object.assign({}, state.settings, m.settings); }
+      if (d.exists) { const m = d.data(); if (Array.isArray(m.categories) && m.categories.length) state.categories = m.categories; if (m.settings) state.settings = Object.assign({}, state.settings, m.settings); if (!d.metadata.fromCache && addNewDefaultCats(state)) cloudPutMeta(); }
       else if (!d.metadata.fromCache) cloudPutMeta();
       afterRemote();
     }, onCloudErr);
@@ -690,6 +715,10 @@ function expenseForm(x){
   sheet(`<h2>${isNew ? T("Add expense") : T("Edit expense")}</h2>
     <label>${T("Amount (₹)")}<input id="f_amount" class="amtin num" type="text" inputmode="numeric" autocomplete="off" value="${x.amount ? esc(inr(x.amount).replace("₹", "")) : ""}" placeholder="0"></label>
     <label>${T("Category")}<select id="f_cat"><option value="">${T("Choose (optional, else Other)")}</option>${state.categories.map(c => `<option value="${esc(c.id)}" ${c.id === x.category ? "selected" : ""}>${esc(cname(c))}</option>`).join("")}</select></label>
+    <div id="f_more" class="morecat" hidden><span class="flbl">${T("Pick a closer category")}</span>
+      <div class="chips" id="f_morechips"></div>
+      <label>${T("Or type a new category")}<input id="f_newcat" autocomplete="off" placeholder="${T("e.g. Fireworks")}"></label>
+      <span class="muted" style="font-size:14px">${T("It will be saved and shown in the list next time.")}</span></div>
     <label>${T("Paid to")}<input id="f_vendor" value="${esc(x.vendor)}" placeholder="${lang === "gu" ? "જેમ કે ઢોલવાળા, કેટરર" : "e.g. dhol, caterer"}" autocomplete="off"></label>
     <div style="display:grid;gap:6px"><span class="flbl">${T("Payment")}</span>
       <div class="seg" id="f_pay">${[["full","Paid in full"],["part","Part paid"],["none","Not paid yet"]].map(([k,l]) => `<button type="button" data-p="${k}" aria-pressed="${k === pay}">${T(l)}</button>`).join("")}</div>
@@ -698,22 +727,54 @@ function expenseForm(x){
     <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button><button class="btn primary" type="submit">${isNew ? T("Save") : T("Save changes")}</button></div>`,
   (form, close) => {
     ["#f_amount", "#f_paid"].forEach(q => $(q).addEventListener("blur", e => { const v = parseAmt(e.target.value); e.target.value = v ? inr(v).replace("₹", "") : ""; }));
+    // "Other" picker: existing extra categories + suggestions + type your own
+    let more = "";
+    const moreOpts = () => [{id:"", label:T("Keep as Other")}]
+      .concat(state.categories.filter(c => c.id !== "other" && !CORE_CAT_IDS.includes(c.id)).map(c => ({id:c.id, label:cname(c)})))
+      .concat(EXTRA_CATS.filter(([id,en,gu]) => !state.categories.some(c => c.id === id || [c.en, c.gu].some(n => (n || "").trim().toLowerCase() === en.toLowerCase() || (n || "").trim() === gu))).map(([id,en,gu]) => ({id:"new:" + id, label:"+ " + (lang === "gu" ? gu : en)})));
+    const drawMore = () => { $("#f_morechips").innerHTML = moreOpts().map(o => `<button type="button" class="chip" data-more="${esc(o.id)}" aria-pressed="${o.id === more && !$("#f_newcat").value.trim()}">${esc(o.label)}</button>`).join(""); };
+    const syncMore = () => { $("#f_more").hidden = $("#f_cat").value !== "other"; if (!$("#f_more").hidden) drawMore(); };
+    $("#f_cat").addEventListener("change", () => { more = ""; $("#f_newcat").value = ""; syncMore(); });
+    $("#f_morechips").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; more = b.dataset.more; $("#f_newcat").value = ""; drawMore(); });
+    $("#f_newcat").addEventListener("input", drawMore);
+    syncMore();
+    // returns {id, made} where made is a category object that is not in the list yet
+    const pickedCat = () => {
+      const typed = $("#f_newcat").value.trim().replace(/\s+/g, " ");
+      if (typed) {
+        const hit = state.categories.find(c => [c.en, c.gu, cname(c)].some(n => (n || "").trim().toLowerCase() === typed.toLowerCase()));
+        if (hit) return {id:hit.id};
+        const sug = EXTRA_CATS.find(([id,en,gu]) => en.toLowerCase() === typed.toLowerCase() || gu === typed);
+        if (sug && !state.categories.some(c => c.id === sug[0])) return {id:sug[0], made:{id:sug[0], en:sug[1], gu:sug[2], budget:0}};
+        const id = typed.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") + "-" + uid().slice(0,3);
+        return {id, made:{id, en:typed, gu:typed, budget:0}};
+      }
+      if (more.startsWith("new:")) { const g = EXTRA_CATS.find(c => c[0] === more.slice(4)); if (state.categories.some(c => c.id === g[0])) return {id:g[0]}; return {id:g[0], made:{id:g[0], en:g[1], gu:g[2], budget:0}}; }
+      return {id: more || "other"};
+    };
     form.querySelectorAll("#f_pay button").forEach(b => b.onclick = () => { pay = b.dataset.p; form.querySelectorAll("#f_pay button").forEach(o => o.setAttribute("aria-pressed", o === b)); $("#f_partwrap").hidden = pay !== "part"; if (pay === "part") $("#f_paid").focus(); });
     form.addEventListener("submit", e => {
       e.preventDefault();
       const err = $("#f_err"), fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
       const amount = parseAmt($("#f_amount").value);
       if (!amount) return fail(T("Enter the amount."), $("#f_amount"));
-      const catSel = $("#f_cat").value || (state.categories.some(c => c.id === "other") ? "other" : state.categories[state.categories.length - 1].id);
+      let catSel = $("#f_cat").value || (state.categories.some(c => c.id === "other") ? "other" : state.categories[state.categories.length - 1].id);
+      let made = null;
+      if ($("#f_cat").value === "other") { const pk = pickedCat(); catSel = pk.id; made = pk.made || null; }
       const paid = pay === "full" ? amount : pay === "none" ? 0 : parseAmt($("#f_paid").value);
       if (paid > amount) return fail(T("Paid is more than the total. Check both amounts.") + ` (${inr(paid)} > ${inr(amount)})`, $("#f_paid"));
       const rec = {amount, paid, category:catSel, vendor:$("#f_vendor").value.trim(), side:"groom"};
-      if (isNew) { const nx = Object.assign({id:uid(), by:who, at:new Date().toISOString(), date:today(), desc:"", mode:"", due:"", notes:""}, rec); state.expenses.push(nx); cloudPutExpense(nx); logH("added", nx); }
+      const keepCat = () => { if (made && !state.categories.some(c => c.id === made.id)) { insertCat(state.categories, made); cloudPutMeta(); toast(T("Category added")); } };
+      if (isNew) { keepCat(); const nx = Object.assign({id:uid(), by:who, at:new Date().toISOString(), date:today(), desc:"", mode:"", due:"", notes:""}, rec); state.expenses.push(nx); cloudPutExpense(nx); logH("added", nx); }
       else {
+        if (made) insertCat(state.categories, made);
         const chl = ["amount","paid","vendor","category"].filter(k => String(x[k] ?? "") !== String(rec[k] ?? "")).map(k => k === "amount" || k === "paid" ? `${T(k === "amount" ? "Amount" : "Paid")}: ${inr(x[k])} → ${inr(rec[k])}` : k === "category" ? `${T("Category")}: ${cname(cat(x.category))} → ${cname(cat(rec.category))}` : `${T("Paid to")}: ${x[k] || "–"} → ${rec[k] || "–"}`);
-        if (!chl.length) { close(); return; }
+        const dropMade = () => { if (made) state.categories = state.categories.filter(c => c !== made); };
+        if (!chl.length) { dropMade(); close(); return; }
         askConfirm({title: T("Save these changes?"), body: chl.map(c => `<div>${esc(c)}</div>`).join(""), ok: T("Yes, save")}).then(y => {
+          dropMade();
           if (!y) return;
+          keepCat();
           Object.assign(x, rec); cloudPutExpense(x); logH("edited", x, chl.join("; "));
           save(); close(); route(); toast(T("Expense saved"));
         });
