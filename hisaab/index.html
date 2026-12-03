@@ -567,7 +567,8 @@ function toast(msg){
 }
 
 const WHO_KEY = KEY + ".who";
-let who = ""; try { who = localStorage.getItem(WHO_KEY) || ""; } catch(e) {}
+// Deep is the only one adding expenses (2026-12-03), so no name prompt: everything is logged as Deep
+let who = "Deep";
 function withName(fn){
   if (who) { fn(); return; }
   sheet(`<h2>${T("Who is using this phone?")}</h2><p class="muted" style="margin:0">${T("Your name is saved on this phone and shown next to every entry you add, change or delete.")}</p>
@@ -677,7 +678,7 @@ function renderExpenses(sec){
         <div class="top"><div class="who"><b>${esc(x.vendor || x.desc || cname(cat(x.category)))}</b><span>${esc(cname(cat(x.category)))} · ${fmtDate(x.date)}</span></div>
           <div class="amt num"><b>${inr(x.amount)}</b>${bal ? `<span class="muted" style="font-size:14px">${T("Balance")} ${inr(bal)}</span>` : ""}</div></div>
         ${x.vendor && x.desc ? `<div class="desc">${esc(x.desc)}</div>` : ""}${x.notes ? `<div class="desc" style="font-size:14px">${esc(x.notes)}</div>` : ""}
-        <div class="meta"><span class="pill ${st.k}">${T(st.t)}</span>${x.paid ? `<span class="num">${T("Paid")} ${inr(x.paid)}</span>` : ""}${x.due && st.k !== "paid" ? `<span>${T("due")} ${fmtDate(x.due)}</span>` : ""}${x.mode ? `<span>${esc(T(x.mode))}</span>` : ""}${x.by ? `<span>· ${T("Added by")} ${esc(x.by)}</span>` : ""}</div>
+        <div class="meta"><span class="pill ${st.k}">${T(st.t)}</span>${x.paid ? `<span class="num">${T("Paid")} ${inr(x.paid)}</span>` : ""}${x.due && st.k !== "paid" ? `<span>${T("due")} ${fmtDate(x.due)}</span>` : ""}${x.mode ? `<span>${esc(T(x.mode))}</span>` : ""}</div>
         <div class="acts">${st.k !== "paid" ? `<button class="btn small" data-pay="${x.id}">${T("Mark paid")}</button>` : ""}<button class="btn small" data-edit="${x.id}">${T("Edit")}</button><button class="btn small danger" data-del="${x.id}">${T("Delete")}</button></div>
       </article>`; }).join("")}</div>` : `<div class="panel empty">${state.expenses.length ? T("No expenses match these filters.") : T("No expenses yet. Add the first booking, for example the caterer's advance.")}</div>`;
   };
@@ -832,7 +833,7 @@ function renderHistory(sec){
   const h = (state.history || []).slice().reverse();
   const people = [...new Set(h.map(e => e.who).filter(Boolean))];
   ui.hw = ui.hw || "";
-  sec.insertAdjacentHTML("beforeend", `<div class="sumbar"><span>${who ? `${T("You are")} <b>${esc(who)}</b>` : ""}</span>${who ? `<button class="btn small" id="chWho">${T("Change name")}</button>` : ""}</div>
+  sec.insertAdjacentHTML("beforeend", `
     ${people.length > 1 ? `<div class="chips">${["", ...people].map(p => `<button type="button" class="chip" data-hw="${esc(p)}" style="${ui.hw === p ? "background:var(--kumkum);color:var(--kumkum-ink);border-color:var(--kumkum)" : ""}">${p ? esc(p) : T("Everyone")}</button>`).join("")}</div>` : ""}
     <div id="hList"></div>`);
   const ICON = {added:"+", edited:"✎", deleted:"✕", "marked paid":"✓"};
@@ -845,7 +846,6 @@ function renderHistory(sec){
       <span class="sm" style="grid-column:2/-1"><b style="color:var(--ink)">${esc(e.who || "?")}</b> ${T(e.action)} · ${fmtWhen(e.at)}${e.extra ? `<br>${esc(e.extra)}` : ""}</span></div>`).join("")}</div></div>`
     : `<div class="panel empty">${T("No history yet. Every add, change and delete will show here with the name of who did it.")}</div>`;
   sec.querySelectorAll("[data-hw]").forEach(b => b.onclick = () => { ui.hw = b.dataset.hw; keepUi(); route(); });
-  const cw = $("#chWho"); if (cw) cw.onclick = () => { who = ""; try { localStorage.removeItem(WHO_KEY); } catch(e) {} withName(() => route()); };
 }
 function historyCsv(){
   return csv([["When","Who","Action","Vendor","Category","Amount (INR)","Details"],
