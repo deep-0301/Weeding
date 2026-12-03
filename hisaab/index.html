@@ -316,7 +316,7 @@ const GU = {
 "Replace everything here with the backup?":"અહીંની બધી નોંધો બેકઅપથી બદલવી છે?","Replace":"બદલો","Backup restored":"બેકઅપ પાછું આવ્યું","That file is not a Lagna Hisaab backup.":"આ ફાઇલ લગ્ન હિસાબનું બેકઅપ નથી."
 };
 const T = s => (lang === "gu" && GU[s]) || s;
-const GU_CATS = {venue:"સ્થળ / ફાર્મ / પાર્ટી પ્લોટ",catering:"રસોઈ અને ગુજરાતી થાળી",decor:"મંડપ અને શણગાર",pandit:"ગોરજી / મહારાજ અને પૂજા સામગ્રી",music:"ઢોલ, બેન્ડ, DJ અને ગરબા ગાયક",photo:"ફોટોગ્રાફી અને વિડિયો",clothes:"કપડાં (પાનેતર, ઘરચોળું, શેરવાની)",jewellery:"દાગીના અને સોનું",beauty:"મેકઅપ, મહેંદી અને પીઠી",stationery:"કંકોત્રી અને છાપકામ",gifts:"ભેટ, મામેરું અને રિટર્ન ગિફ્ટ",transport:"વાહન (જાન બસ, ઘોડી, ગાડી)",stay:"મહેમાન રહેઠાણ અને સરભરા",lights:"લાઇટિંગ અને લાઇટ ડેકોરેશન",parchuran:"પરચુરણ",other:"અન્ય"};
+const GU_CATS = {venue:"સ્થળ / ફાર્મ / પાર્ટી પ્લોટ",catering:"રસોઈ અને ગુજરાતી થાળી",decor:"મંડપ અને શણગાર",pandit:"ગોરજી / મહારાજ અને પૂજા સામગ્રી",music:"ઢોલ, બેન્ડ અને ગરબા ગાયક",dj:"DJ",photo:"ફોટોગ્રાફી અને વિડિયો",clothes:"કપડાં (પાનેતર, ઘરચોળું, શેરવાની)",jewellery:"દાગીના અને સોનું",beauty:"મેકઅપ, મહેંદી અને પીઠી",stationery:"કંકોત્રી અને છાપકામ",gifts:"ભેટ, મામેરું અને રિટર્ન ગિફ્ટ",transport:"વાહન (જાન બસ, ઘોડી, ગાડી)",stay:"મહેમાન રહેઠાણ અને સરભરા",lights:"લાઇટિંગ અને લાઇટ ડેકોરેશન",parchuran:"પરચુરણ",other:"અન્ય"};
 const cname = c => (lang === "gu" && c.gu) ? c.gu : c.en;
 const inFrame = (() => { try { return window.self !== window.top; } catch(e) { return true; } })();
 
@@ -331,7 +331,8 @@ const DEFAULT_CATEGORIES = [
   ["catering","Catering & Gujarati thali"],
   ["decor","Mandap & decoration"],
   ["pandit","Gorji / Maharaj & puja samagri"],
-  ["music","Dhol, band, DJ & garba singers"],
+  ["music","Dhol, band & garba singers"],
+  ["dj","DJ"],
   ["photo","Photography & video"],
   ["clothes","Clothes (Panetar, Gharchola, Sherwani)"],
   ["jewellery","Jewellery & gold"],
@@ -354,14 +355,31 @@ const EXTRA_CATS = [
   ["sound","Sound & generator","સાઉન્ડ અને જનરેટર"],
   ["shopping","Shopping","ખરીદી"]
 ];
-const CORE_CAT_IDS = DEFAULT_CATEGORIES.map(c => c[0]).filter(id => id !== "lights" && id !== "parchuran");
+const CORE_CAT_IDS = DEFAULT_CATEGORIES.map(c => c[0]).filter(id => id !== "lights" && id !== "parchuran" && id !== "dj");
 function insertCat(list, c){ const i = list.findIndex(x => x.id === "other"); if (i < 0) list.push(c); else list.splice(i, 0, c); return c; }
 // adds Lighting and Parchuran once to books made before they existed (returns true if it changed anything)
 function addNewDefaultCats(s){
-  if (s.settings && s.settings.cats2) return false;
-  ["lights","parchuran"].forEach(id => { if (!s.categories.some(c => c.id === id)) insertCat(s.categories, {id, en:DEFAULT_CATEGORIES.find(c => c[0] === id)[1], gu:GU_CATS[id], budget:0}); });
-  s.settings = Object.assign({}, s.settings, {cats2:true});
-  return true;
+  let changed = false;
+  if (!(s.settings && s.settings.cats2)) {
+    ["lights","parchuran"].forEach(id => { if (!s.categories.some(c => c.id === id)) insertCat(s.categories, {id, en:DEFAULT_CATEGORIES.find(c => c[0] === id)[1], gu:GU_CATS[id], budget:0}); });
+    s.settings = Object.assign({}, s.settings, {cats2:true}); changed = true;
+  }
+  // 2026-12-03: DJ split out of "Dhol, band, DJ & garba singers" into its own category, right after it
+  if (!(s.settings && s.settings.cats3)) {
+    const m = s.categories.find(c => c.id === "music");
+    if (m) { if (/DJ/.test(m.en || "")) m.en = "Dhol, band & garba singers"; if (/DJ/.test(m.gu || "")) m.gu = GU_CATS.music; }
+    if (!s.categories.some(c => c.id === "dj")) { const d = {id:"dj", en:"DJ", gu:GU_CATS.dj, budget:0}, i = s.categories.indexOf(m); if (i >= 0) s.categories.splice(i + 1, 0, d); else insertCat(s.categories, d); }
+    s.settings = Object.assign({}, s.settings, {cats3:true}); changed = true;
+  }
+  return changed;
+}
+// entries made before the split that name a DJ move from Dhol/band to DJ (returns the moved ones)
+const isDjText = x => /\bd\.?\s?j\b|ડીજે|ડી\.?\s?જે/i.test((x.vendor || "") + " " + (x.desc || ""));
+function moveDjEntries(s){
+  if (!s.categories.some(c => c.id === "dj")) return [];
+  const moved = s.expenses.filter(x => x.category === "music" && (x.at || x.date || "") < "2026-12-04" && isDjText(x));
+  moved.forEach(x => { x.category = "dj"; });
+  return moved;
 }
 
 function freshState(){
@@ -409,6 +427,7 @@ function normalize(p){
     history: Array.isArray(p.history) ? p.history : []
   };
   addNewDefaultCats(out);
+  moveDjEntries(out);
   return out;
 }
 let saveWarned = false;
@@ -440,6 +459,7 @@ function renderCloudBadge(){
 function onCloudErr(e){ console.error(e); setCloud("error"); }
 let rerenderPending = false;
 function afterRemote(){
+  if (db) moveDjEntries(state).forEach(x => cloudPutExpense(x));
   save();
   if ($("#layer").innerHTML) { rerenderPending = true; return; }
   const y = scrollY; route(); scrollTo(0, y);
