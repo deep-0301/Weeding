@@ -1389,7 +1389,7 @@ addEventListener('load', () => { sizeGallery(); onScroll(); });
         mx += (tx - mx) * Math.min(1, dt * 2.5); my += (ty - my) * Math.min(1, dt * 2.5);
         film.scale.setScalar(filmCover); if (filmShown >= 0 && imgs[filmShown] && imgs[filmShown].naturalWidth) film.scale.x *= (imgs[filmShown].naturalWidth / imgs[filmShown].naturalHeight) / (16 / 9);
         const through = Math.min(1, Math.max(0, (D - camZ) / (D - 1)));
-        filmMat.opacity = 1 - through * through; film.visible = filmShown >= 0 && filmMat.opacity > .01;
+        filmMat.opacity = 1 - through * through; film.visible = false;
         const inside = camZ < D - .01;
         cam.position.set(mx * (inside ? .45 : .1), -my * (inside ? .28 : .06), camZ);
         cam.lookAt(mx * (inside ? .8 : .04), -my * (inside ? .35 : .03), camZ - 10);
