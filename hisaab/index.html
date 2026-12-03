@@ -619,7 +619,7 @@ function renderOverview(sec){
     ${rows.length ? `<div class="catlist">${rows.map(r => { const pct = r.amount ? Math.min(100, r.paid / r.amount * 100) : 0; return `<a class="catrow" href="#expenses" data-cat="${esc(r.c.id)}">
       <span class="nm">${esc(cname(r.c))}</span><span class="tt num">${inr(r.amount)}</span>
       <div class="track"><i class="paid" style="width:${pct}%"></i></div>
-      <span class="sm num">${r.n} ${T("entries")} · ${T("Paid")} ${inr(r.paid)}${r.due ? ` · <span style="color:var(--kumkum)">${T("To pay")} ${inr(r.due)}</span>` : ""} · ${Math.round(pct)}% ${T("paid")}</span></a>`; }).join("")}</div>
+      <span class="sm num">${r.n} ${T("entries")} · ${T("Paid")} ${inr(r.paid)}${r.due ? ` · <span style="color:var(--kumkum)">${T("To pay")} ${inr(r.due)}</span>` : ""}</span></a>`; }).join("")}</div>
       <div class="cattotal num"><span>${T("Total")}</span><span>${inr(t.amount)}</span></div>`
     : `<div class="empty">${T("No expenses yet.")}</div>`}</div>`);
   sec.querySelectorAll("[data-cat]").forEach(a => a.addEventListener("click", () => { ui.fk = a.dataset.cat; keepUi(); }));
