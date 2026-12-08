@@ -828,7 +828,10 @@ function renderEvents(){
   /* 3D timeline: each step swings in from depth as it reaches the middle of the screen */
 }
 let evSeen = false;
+let evNear = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { evNear = es[0].isIntersecting; if (evNear) tl3d(); }, { rootMargin: '300px 0px 300px 0px' }).observe(document.getElementById('evGrid') || document.body);
 function tl3d(){
+  if (!evNear) return;
   const its = $$('#evGrid .tl-i'); if (!its.length) return; const vh = innerHeight, wide = innerWidth >= 760;
   for (const it of its) { const r = it.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) continue;
     const c = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh * .5) / (vh * .55)));
@@ -869,7 +872,7 @@ for (let i = 0; i < TOTAL; i += STEP) frames.push(i);
 const imgs = new Array(frames.length);
 const cv = $('#film'), cx = cv.getContext('2d');
 let cw = 0, ch = 0, curF = 0, tgtF = 0, drawn = -1;
-function fitCanvas(){ const dpr = Math.min(devicePixelRatio || 1, PHONE ? 2 : 2); cw = cv.clientWidth; ch = cv.clientHeight; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingQuality = 'high'; drawn = -1; dropBitmaps(); }
+function fitCanvas(){ const dpr = Math.min(devicePixelRatio || 1, PHONE ? 1.5 : 2); cw = cv.clientWidth; ch = cv.clientHeight; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingQuality = 'high'; drawn = -1; dropBitmaps(); }
 function nearestLoaded(k){ for (let r = 0; r < frames.length; r++) { if (imgs[k - r] && imgs[k - r].ok) return k - r; if (imgs[k + r] && imgs[k + r].ok) return k + r; } return -1; }
 /* frames near the current position are decoded ahead of time, off the main thread, at exactly the size they are drawn,
    so scrolling never waits for a 4K decode */
@@ -878,9 +881,9 @@ function coverBox(iw, ih){ const s = Math.max(cw / iw, ch / ih), w = iw * s, h =
 function dropBitmaps(){ bmpGen++; for (const v of bmp.values()) if (v && v.close) v.close(); bmp.clear(); bmpBusy = 0; }
 function wantBitmaps(k){
   if (!window.createImageBitmap || !cw) return;
-  for (const [j, v] of bmp) if (Math.abs(j - k) > 10) { if (v && v.close) v.close(); bmp.delete(j); }
+  for (const [j, v] of bmp) if (Math.abs(j - k) > (PHONE ? 5 : 8)) { if (v && v.close) v.close(); bmp.delete(j); }
   const dpr = cv.width / cw;
-  for (let r = 0; r <= 7 && bmpBusy < 3; r++) for (const j of r ? [k + r, k - r] : [k]) {
+  for (let r = 0; r <= (PHONE ? 4 : 6) && bmpBusy < 2; r++) for (const j of r ? [k + r, k - r] : [k]) {
     if (bmpBusy >= 3 || j < 0 || j >= frames.length || bmp.has(j) || !imgs[j] || !imgs[j].ok) continue;
     const im = imgs[j], bx = coverBox(im.naturalWidth, im.naturalHeight), gen = bmpGen; bmp.set(j, null); bmpBusy++;
     fetch(im.src, { cache: 'force-cache' }).then(r => r.blob()).then(bl => createImageBitmap(bl, { resizeWidth: Math.round(bx.w * dpr), resizeHeight: Math.round(bx.h * dpr), resizeQuality: 'high' }))
@@ -904,7 +907,7 @@ if (!$('#walk').hidden) (function preload(){
   let at = 0, live = 0, MAX = 3, coarse = 1 + Math.ceil(frames.length / 8), loaded = document.readyState === 'complete';
   if (!loaded) addEventListener('load', () => { loaded = true; MAX = 4; next(); }, { once: true });
   const next = () => { while (live < MAX && at < order.length && (loaded || at < coarse)) { const k = order[at++], im = new Image(); live++; im.decoding = 'async';
-      im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { im.ok = true; live--; if (k === 0 || Math.abs(k - Math.round(curF)) < 3) { drawn = -1; draw(Math.round(curF)); } next(); });
+      im.onload = () => Promise.resolve().then(() => { im.ok = true; live--; if (k === 0 || Math.abs(k - Math.round(curF)) < 3) { drawn = -1; draw(Math.round(curF)); } next(); });
       im.onerror = () => { live--; next(); }; im.src = `real/${SET}/f${String(frames[k]).padStart(3, '0')}.webp`; imgs[k] = im; } };
   next();
 })();
@@ -1001,12 +1004,12 @@ addEventListener('resize', () => { fitCanvas(); sizeGallery(); onScroll(); });
 let px3 = 0, py3 = 0, qx3 = 0, qy3 = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { qx3 = e.clientX / innerWidth * 2 - 1; qy3 = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 addEventListener('deviceorientation', e => { if (e.gamma != null) { qx3 = Math.max(-1, Math.min(1, e.gamma / 25)); qy3 = Math.max(-1, Math.min(1, (e.beta - 50) / 25)); } });
-const dcv = $('#dust'), dcx = dcv.getContext('2d'), DN = PHONE ? 70 : 140, dust = [];
+const dcv = $('#dust'), dcx = dcv.getContext('2d'), DN = PHONE ? 30 : 90, dust = [];
 const spr = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   r.addColorStop(0, 'rgba(255,236,190,1)'); r.addColorStop(.35, 'rgba(255,210,130,.55)'); r.addColorStop(1, 'rgba(255,190,100,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c; })();
 for (let i = 0; i < DN; i++) dust.push({ x: (Math.random() - .5) * 2.4, y: (Math.random() - .5) * 1.6, z: Math.random() * 3 + .15, s: Math.random() * .6 + .4, ph: Math.random() * 6 });
 let dW = 0, dH = 0, lastWP = 0, tt3 = 0;
-function fitDust(){ const dpr = Math.min(devicePixelRatio || 1, 2); dW = dcv.clientWidth; dH = dcv.clientHeight; dcv.width = Math.round(dW * dpr); dcv.height = Math.round(dH * dpr); dcx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function fitDust(){ const dpr = Math.min(devicePixelRatio || 1, PHONE ? 1 : 1.5); dW = dcv.clientWidth; dH = dcv.clientHeight; dcv.width = Math.round(dW * dpr); dcv.height = Math.round(dH * dpr); dcx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 fitDust(); addEventListener('resize', fitDust);
 function depth3d(){
   if (REDUCE || walkP >= 1) return;
@@ -1284,8 +1287,13 @@ addEventListener('load', () => { sizeGallery(); onScroll(); });
   const sc = document.createElement('script');
   sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   sc.crossOrigin = 'anonymous';
+  // set the 3D layout from the start (when WebGL exists) so nothing shifts when the library arrives later
+  try { const t = document.createElement('canvas'); if (t.getContext('webgl2') || t.getContext('webgl')) document.body.classList.add('w3d'); } catch (e) {}
+  sc.onerror = () => document.body.classList.remove('w3d');
   sc.onload = () => { try { init(); } catch (e) { console.warn('3D off', e); document.body.classList.remove('w3d'); window.W3D = null; } };
-  document.head.appendChild(sc);
+  // load the 3D library only after the page and the first walk-in frames are in, so it never competes with them
+  const go = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => document.head.appendChild(sc), { timeout: 2500 }), 1200);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 
   function init(){
     if (!window.THREE) return;
