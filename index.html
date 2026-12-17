@@ -702,7 +702,7 @@ const CONFIG = {
   mapsApiKey: "",
        // the photograph waiting at the very end of the 3D journey
   rsvpWhatsApp: "",           // e.g. "919876543210" (country code, no +). Leave "" to just show a thank-you.
-  defaultLang: "gu",          // "en" or "gu". A link ending in ?lang=gu always opens in Gujarati.
+  defaultLang: "en",          // "en" or "gu". A link ending in ?lang=gu always opens in Gujarati.
   music: true,                // gentle instrumental, starts only after the guest taps Enter
   musicFile: ""               // optional: a licensed .mp3 to play instead
 };
@@ -767,7 +767,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PHONE = matchMedia('(max-width: 760px)').matches || /Mobi|Android/i.test(navigator.userAgent);
 let LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); if (q === 'gu' || q === 'en') return q;
-  try { const s = localStorage.getItem('dh-lang2'); if (s === 'gu' || s === 'en') return s; } catch (e) {} return CONFIG.defaultLang === 'gu' ? 'gu' : 'en'; })();
+  try { const s = localStorage.getItem('dh-lang3'); if (s === 'gu' || s === 'en') return s; } catch (e) {} return CONFIG.defaultLang === 'gu' ? 'gu' : 'en'; })();
 
 /* ---------- language ---------- */
 const L = v => (v && typeof v === 'object') ? (v[LANG] || v.en) : (v || '');
@@ -801,7 +801,7 @@ function applyLang(){
   renderEvents(); renderFamily(); renderChapters(); tick();
   if (window.__setMuteUI) window.__setMuteUI();
 }
-$('#langBtn').addEventListener('click', () => { SFX('tick'); LANG = LANG === 'gu' ? 'en' : 'gu'; try { localStorage.setItem('dh-lang2', LANG); } catch (e) {} applyLang(); if (window.paintFoil) paintFoil(); requestAnimationFrame(() => { sizeGallery(); onScroll(); }); });
+$('#langBtn').addEventListener('click', () => { SFX('tick'); LANG = LANG === 'gu' ? 'en' : 'gu'; try { localStorage.setItem('dh-lang3', LANG); } catch (e) {} applyLang(); if (window.paintFoil) paintFoil(); requestAnimationFrame(() => { sizeGallery(); onScroll(); }); });
 
 /* ---------- photo chapters ---------- */
 function renderChapters(){
