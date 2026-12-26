@@ -228,6 +228,7 @@ nav.tabs a{font-size:15px;font-weight:700}
 nav.tabs a[aria-current="page"]{background:color-mix(in srgb,var(--kumkum) 8%,transparent)}
 @media (max-width:719px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px)) !important}}
 @media (max-width:719px){nav.tabs a{padding-inline:2px;font-size:14px;letter-spacing:-.01em;min-width:0}}
+.rnote{margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);font-size:15px}
 /* Daily tab */
 .daynav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
 .daynav .btn{padding:0;font-size:26px}
@@ -300,6 +301,11 @@ const LANG_KEY = KEY + ".lang";
 let lang = "gu";
 try { lang = localStorage.getItem(LANG_KEY) || "gu"; } catch(e) {}
 const GU = {
+"Add from receipt":"રસીદમાંથી ઉમેરો","photo or PDF":"ફોટો કે PDF","Reading the receipt…":"રસીદ વાંચી રહ્યા છીએ…","This usually takes a few seconds.":"સામાન્ય રીતે થોડી સેકન્ડ લાગે છે.","Check the receipt details":"રસીદની વિગત તપાસો","Skip":"છોડી દો","Try again":"ફરી પ્રયત્ન કરો","Could not read the receipt":"રસીદ વાંચી શકાઈ નહીં",
+"Claude filled this in from your receipt. Check it before saving.":"Claude એ આ રસીદમાંથી ભર્યું છે. સેવ કરતાં પહેલાં તપાસો.","An expense with this amount and date is already in the book.":"આ રકમ અને તારીખનો ખર્ચ પહેલેથી નોંધાયેલ છે.","This receipt is not in rupees. Type the amount in rupees.":"આ રસીદ રૂપિયામાં નથી. રકમ રૂપિયામાં લખો.","Amount on the receipt":"રસીદ પરની રકમ",
+"No bill was found in this file. Try a clearer photo, or add the expense by hand.":"આ ફાઇલમાં બિલ મળ્યું નથી. વધુ સ્પષ્ટ ફોટો લો, અથવા ખર્ચ જાતે ઉમેરો.","Choose a photo or a PDF.":"ફોટો કે PDF પસંદ કરો.","This PDF is too big. The limit is 20 MB.":"આ PDF બહુ મોટી છે. મર્યાદા 20 MB છે.","This photo could not be opened. Try a JPG, a PNG or a screenshot.":"આ ફોટો ખૂલ્યો નહીં. JPG, PNG કે સ્ક્રીનશોટ અજમાવો.",
+"Claude did not accept this API key. Check it, or make a new one.":"Claude એ આ API કી સ્વીકારી નથી. તપાસો, અથવા નવી બનાવો.","Claude is busy right now. Try again in a minute.":"Claude અત્યારે વ્યસ્ત છે. એક મિનિટ પછી ફરી પ્રયત્ન કરો.","Could not reach Claude. Check your internet connection.":"Claude સુધી પહોંચી શકાયું નહીં. ઇન્ટરનેટ તપાસો.",
+"Receipt reading":"રસીદ વાંચન","Claude API key":"Claude API કી","Claude reads your receipts with your own API key. Each receipt uses a little of your Claude API credit.":"Claude તમારી પોતાની API કીથી રસીદ વાંચે છે. દરેક રસીદ તમારી Claude API ક્રેડિટમાંથી થોડું વાપરે છે.","The key is saved on this phone only. It is never put in the shared book or in backups.":"કી ફક્ત આ ફોનમાં સેવ થાય છે. તે સહિયારા હિસાબ કે બેકઅપમાં જતી નથી.","Get an API key":"API કી મેળવો","Save key":"કી સેવ કરો","Remove key":"કી કાઢો","Key saved on this phone":"આ ફોનમાં કી સેવ છે","That does not look like a Claude API key. It starts with sk-ant-api.":"આ Claude API કી લાગતી નથી. તે sk-ant-api થી શરૂ થાય છે.",
 "Daily":"રોજનો","Previous day":"આગલો દિવસ","Next day":"પછીનો દિવસ","Choose a date":"તારીખ પસંદ કરો","Yesterday":"ગઈકાલ","Spent this day":"આ દિવસનો ખર્ચ","This month":"આ મહિને","payments":"ચૂકવણી","payment":"ચૂકવણી",
 "Add another payment":"બીજી ચૂકવણી ઉમેરો","Nothing added for this day. Tap Add expense for each shop you paid.":"આ દિવસે કંઈ ઉમેર્યું નથી. દરેક દુકાનની ચૂકવણી માટે ખર્ચ ઉમેરો દબાવો.",
 "All days":"બધા દિવસ","tap a day to open it":"દિવસ ખોલવા દબાવો","Save and add another":"સેવ કરો અને બીજો ઉમેરો","in all":"અત્યાર સુધી કુલ",
@@ -747,6 +753,7 @@ function renderDaily(sec){
     <label class="daypick"><b>${dayName(d)}</b><span>${fmtDate(d)}</span><input type="date" id="dPick" value="${d}" max="${today()}" aria-label="${T("Choose a date")}"></label>
     <button class="btn" type="button" id="dNext" aria-label="${T("Next day")}" ${d >= today() ? "disabled" : ""}>›</button>
   </div>
+  <button class="btn" type="button" id="dReceipt">📷 ${T("Add from receipt")} <span class="muted" style="font-weight:500">(${T("photo or PDF")})</span></button>
   <div class="tiles two">
     <div class="tile"><div class="lbl">${T("Spent this day")}</div><div class="val num">${inr(t.amount)}</div><div class="sub">${nPay(list.length)}${t.due ? ` · <span style="color:var(--kumkum)">${T("To pay")} ${inr(t.due)}</span>` : ""}</div></div>
     <div class="tile"><div class="lbl">${monthName}</div><div class="val num">${inr(month.amount)}</div></div>
@@ -760,6 +767,7 @@ function renderDaily(sec){
   ${days.length ? `<div class="panel"><h2>${T("All days")} <small>${T("tap a day to open it")}</small></h2><div class="catlist">${days.map(([k, l]) => `<a class="catrow" href="#daily" data-day="${esc(k)}">
     <span class="nm">${fmtDate(k)}</span><span class="tt num">${inr(totals(l).amount)}</span><span class="sm">${nPay(l.length)} · ${esc([...new Set(l.map(x => cname(cat(x.category))))].join(", "))}</span></a>`).join("")}</div></div>` : ""}`);
   addFab(sec, () => ({date:d}));
+  $("#dReceipt").onclick = () => pickReceipt(d);
   $("#dPrev").onclick = () => goDay(shiftDay(d, -1));
   $("#dNext").onclick = () => goDay(shiftDay(d, 1));
   $("#dPick").addEventListener("click", e => { try { e.target.showPicker(); } catch(err) {} });
@@ -771,6 +779,122 @@ function renderDaily(sec){
     else if (b.dataset.del) deleteExpense(b.dataset.del, route);
     else expenseForm(null, {date:d, category:b.dataset.moreIn});
   });
+}
+
+/* ---------- receipts: Claude reads a photo or PDF and fills in the expense form ---------- */
+// This page is public, so no API key may ever be in this file. Deep's own key is typed in once and
+// stays in this browser's storage, outside `state`, so it never reaches Firestore or a backup file.
+const CLAUDE_KEY = KEY + ".claudeKey";
+const claudeKey = () => { try { return localStorage.getItem(CLAUDE_KEY) || ""; } catch(e) { return ""; } };
+let receiptDay = "";
+const receiptInput = document.createElement("input"); // lives outside #main so a sync re-render cannot drop it while the picker is open
+receiptInput.type = "file"; receiptInput.accept = "image/*,application/pdf"; receiptInput.hidden = true; receiptInput.id = "receiptFile";
+document.body.appendChild(receiptInput);
+receiptInput.addEventListener("change", () => { const f = receiptInput.files[0]; receiptInput.value = ""; if (f) startReceipt(f); });
+function pickReceipt(day){ receiptDay = day; receiptInput.click(); }
+function startReceipt(file){ if (claudeKey()) readReceipt(file); else keySheet(() => readReceipt(file)); }
+
+const KEY_HELP = () => `<p style="margin:0">${T("Claude reads your receipts with your own API key. Each receipt uses a little of your Claude API credit.")}</p>
+    <p class="muted" style="margin:0;font-size:15px">${T("The key is saved on this phone only. It is never put in the shared book or in backups.")}</p>
+    <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener" style="color:var(--kumkum);font-weight:700">${T("Get an API key")} ↗</a>`;
+function keySheet(then, problem){
+  sheet(`<h2>${T("Claude API key")}</h2>${KEY_HELP()}
+    <label>${T("Claude API key")}<input id="k_key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-api…"></label>
+    <p id="k_err" style="color:var(--kumkum);margin:0" ${problem ? "" : "hidden"}>${esc(problem || "")}</p>
+    <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button><button class="btn primary" type="submit">${T("Save key")}</button></div>`,
+  (form, close) => form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("#k_key").value.trim();
+    if (!/^sk-ant-api\S{20,}$/.test(v)) { $("#k_err").textContent = T("That does not look like a Claude API key. It starts with sk-ant-api."); $("#k_err").hidden = false; return; }
+    try { localStorage.setItem(CLAUDE_KEY, v); } catch(err) {}
+    close(); then();
+  }));
+}
+
+const readerError = (msg, badKey) => Object.assign(new Error(msg), {shown:true, badKey:!!badKey});
+const base64Of = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+// a PDF goes as it is; a photo is shrunk to 2000px JPEG, which also turns phone formats into one Claude accepts
+async function receiptBlock(file){
+  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+    if (file.size > 20 * 1024 * 1024) throw readerError(T("This PDF is too big. The limit is 20 MB."));
+    return {type:"document", source:{type:"base64", media_type:"application/pdf", data:await base64Of(file)}};
+  }
+  if (file.type && !file.type.startsWith("image/")) throw readerError(T("Choose a photo or a PDF."));
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url;
+    try { await img.decode(); } catch(e) { throw readerError(T("This photo could not be opened. Try a JPG, a PNG or a screenshot.")); }
+    const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return {type:"image", source:{type:"base64", media_type:"image/jpeg", data:c.toDataURL("image/jpeg", .88).split(",")[1]}};
+  } finally { URL.revokeObjectURL(url); }
+}
+async function askClaude(block, signal){
+  const cats = state.categories, orNull = t => ({anyOf:[{type:t}, {type:"null"}]});
+  const schema = {type:"object", additionalProperties:false, required:["bills"], properties:{bills:{type:"array", items:{
+    type:"object", additionalProperties:false, required:["vendor","total","paid","currency","date","category"], properties:{
+      vendor:orNull("string"), total:orNull("number"), paid:orNull("number"), currency:orNull("string"), date:orNull("string"),
+      category:{type:"string", enum:[...new Set([...cats.map(c => c.id), "other"])]}}}}}};
+  const prompt = `This file is a receipt, bill or payment screenshot for an Indian wedding. List every separate bill in it. Several pages or copies of the same bill are one bill. If there is no bill, return an empty list.
+
+For each bill:
+- vendor: the shop or person who was paid, as written. Null if not shown.
+- total: the final amount payable, after discount and including tax, as a plain number. Null if you cannot read it. Never guess digits.
+- paid: how much has been paid so far, only if the bill shows an advance, a part payment or a balance due. Otherwise null.
+- currency: the ISO code, such as INR. Use INR when the bill is Indian and shows no other currency.
+- date: the bill or payment date as YYYY-MM-DD. Indian bills write the day first (05/12/2026 is 5 December 2026). Null if not shown. Today is ${today()}.
+- category: the id that best fits what was bought. Use other when none fits.
+
+Categories:
+${cats.map(c => `${c.id}: ${c.en}`).join("\n")}`;
+  let res;
+  try {
+    res = await fetch("https://api.anthropic.com/v1/messages", {method:"POST", signal,
+      headers:{"content-type":"application/json", "x-api-key":claudeKey(), "anthropic-version":"2026-10-21", "anthropic-beta":"server-side-fallback-2026-07-01", "anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-opus-5-6", max_tokens:16000, fallbacks:"default", output_config:{effort:"low", format:{type:"json_schema", schema}}, messages:[{role:"user", content:[block, {type:"text", text:prompt}]}]})});
+  } catch(e) { if (signal.aborted) throw e; throw readerError(T("Could not reach Claude. Check your internet connection.")); }
+  const out = await res.json().catch(() => ({}));
+  if (signal.aborted) throw new Error("aborted");
+  if (res.status === 401) throw readerError(T("Claude did not accept this API key. Check it, or make a new one."), true);
+  if (res.status === 429 || res.status >= 500) throw readerError(T("Claude is busy right now. Try again in a minute."));
+  if (!res.ok) throw readerError((out.error && out.error.message) || "Claude API error " + res.status);
+  if (out.stop_reason !== "end_turn") throw new Error("stopped: " + out.stop_reason);
+  return JSON.parse(out.content.filter(b => b.type === "text").pop().text).bills;
+}
+async function readReceipt(file){
+  const ctl = new AbortController(), day = receiptDay || today();
+  sheet(`<h2>${T("Reading the receipt…")}</h2><p class="muted" style="margin:0">${T("This usually takes a few seconds.")}</p>
+    <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button></div>`, form => form.addEventListener("submit", e => e.preventDefault()));
+  const mine = $("#ov"), showing = () => $("#ov") === mine;
+  const watch = new MutationObserver(() => { if (!showing()) { watch.disconnect(); ctl.abort(); } }); watch.observe($("#layer"), {childList:true});
+  try {
+    const bills = await askClaude(await receiptBlock(file), ctl.signal);
+    if (!showing()) return;
+    watch.disconnect();
+    if (!bills.length) throw readerError(T("No bill was found in this file. Try a clearer photo, or add the expense by hand."));
+    reviewBill(bills, 0, day);
+  } catch(e) {
+    if (!showing()) return;
+    watch.disconnect();
+    if (!e.shown) console.error(e);
+    if (e.badKey) return keySheet(() => readReceipt(file), e.message);
+    sheet(`<h2>${T("Could not read the receipt")}</h2><p style="margin:0">${esc(e.shown ? e.message : T("Try again"))}</p>
+      <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button><button class="btn primary" type="submit">${T("Try again")}</button></div>`,
+      (form, close) => form.addEventListener("submit", ev => { ev.preventDefault(); close(); readReceipt(file); }));
+  }
+}
+// nothing is saved until Deep checks the filled-in form and presses Save
+function reviewBill(bills, i, day){
+  const b = bills[i], inRupees = !b.currency || b.currency.toUpperCase() === "INR";
+  const amount = inRupees && b.total > 0 ? Math.round(b.total) : "";
+  const paid = amount && b.paid !== null && b.paid >= 0 && b.paid < amount ? Math.round(b.paid) : "";
+  const date = /^\d{4}-\d\d-\d\d$/.test(b.date || "") && !isNaN(new Date(b.date + "T00:00:00")) ? b.date : day;
+  const notes = [T("Claude filled this in from your receipt. Check it before saving.")];
+  if (!inRupees) notes.push(`${T("This receipt is not in rupees. Type the amount in rupees.")} ${T("Amount on the receipt")}: ${b.currency} ${b.total ?? "?"}`);
+  if (amount && state.expenses.some(x => x.amount === amount && x.date === date)) notes.push("⚠️ " + T("An expense with this amount and date is already in the book."));
+  expenseForm(null, {date, amount, paid, vendor:(b.vendor || "").trim(), category:state.categories.some(c => c.id === b.category) ? b.category : ""},
+    {title:T("Check the receipt details") + (bills.length > 1 ? ` (${i + 1}/${bills.length})` : ""), notes, next: i + 1 < bills.length ? () => reviewBill(bills, i + 1, day) : null});
 }
 
 // one-time confirm popup: askConfirm({title, body, ok, danger}).then(yes => ...)
@@ -810,12 +934,14 @@ function parseAmt(v){
   return Math.max(0, Math.round(parseFloat(s) || 0));
 }
 // preset (from the Daily tab): {date, category} to start a new entry with
-function expenseForm(x, preset){
+// receipt: {title, notes, next} when Claude filled the entry in; next() opens the next bill of the same file
+function expenseForm(x, preset, receipt){
   const isNew = !x;
   const daily = isNew && !!preset;
   x = x || Object.assign({date:today(), category: daily ? "" : ui.fk || "", vendor:"", desc:"", amount:"", paid:"", side:"groom", mode:"", due:"", notes:""}, preset);
-  let pay = isNew ? "full" : (x.paid >= x.amount && x.amount ? "full" : x.paid > 0 ? "part" : "none");
-  sheet(`<h2>${isNew ? T("Add expense") : T("Edit expense")}</h2>
+  let pay = isNew && !(receipt && x.paid !== "" && x.amount) ? "full" : (x.paid >= x.amount && x.amount ? "full" : x.paid > 0 ? "part" : "none");
+  sheet(`<h2>${receipt ? receipt.title : isNew ? T("Add expense") : T("Edit expense")}</h2>
+    ${receipt ? receipt.notes.map(n => `<p class="rnote">${esc(n)}</p>`).join("") : ""}
     <label>${T("Amount (₹)")}<input id="f_amount" class="amtin num" type="text" inputmode="numeric" autocomplete="off" value="${x.amount ? esc(inr(x.amount).replace("₹", "")) : ""}" placeholder="0"></label>
     <label>${T("Category")}<select id="f_cat"><option value="">${T("Choose (optional, else Other)")}</option>${state.categories.map(c => `<option value="${esc(c.id)}" ${c.id === x.category ? "selected" : ""}>${esc(cname(c))}</option>`).join("")}</select></label>
     <div id="f_more" class="morecat" hidden><span class="flbl">${T("Pick a closer category")}</span>
@@ -828,8 +954,8 @@ function expenseForm(x, preset){
       <label id="f_partwrap" ${pay === "part" ? "" : "hidden"}>${T("Paid so far (₹)")}<input id="f_paid" class="num" type="text" inputmode="numeric" autocomplete="off" value="${pay === "part" && x.paid ? esc(inr(x.paid).replace("₹", "")) : ""}" placeholder="0"></label></div>
     ${daily || !isNew ? `<label>${T("Date")}<input id="f_date" type="date" value="${esc(x.date)}"></label>` : ""}
     <p id="f_err" style="color:var(--kumkum);margin:0" hidden></p>
-    ${daily ? `<button class="btn" type="button" id="f_again">${T("Save and add another")}</button>` : ""}
-    <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button><button class="btn primary" type="submit">${isNew ? T("Save") : T("Save changes")}</button></div>`,
+    ${daily && !receipt ? `<button class="btn" type="button" id="f_again">${T("Save and add another")}</button>` : ""}
+    <div class="foot">${receipt && receipt.next ? `<button type="button" class="btn" id="f_skip">${T("Skip")}</button>` : `<button type="button" class="btn" data-close>${T("Cancel")}</button>`}<button class="btn primary" type="submit">${isNew ? T("Save") : T("Save changes")}</button></div>`,
   (form, close) => {
     ["#f_amount", "#f_paid"].forEach(q => $(q).addEventListener("blur", e => { const v = parseAmt(e.target.value); e.target.value = v ? inr(v).replace("₹", "") : ""; }));
     // "Other" picker: existing extra categories + suggestions + type your own
@@ -859,6 +985,7 @@ function expenseForm(x, preset){
     };
     form.querySelectorAll("#f_pay button").forEach(b => b.onclick = () => { pay = b.dataset.p; form.querySelectorAll("#f_pay button").forEach(o => o.setAttribute("aria-pressed", o === b)); $("#f_partwrap").hidden = pay !== "part"; if (pay === "part") $("#f_paid").focus(); });
     let again = false;
+    if ($("#f_skip")) $("#f_skip").onclick = () => { close(); receipt.next(); };
     if ($("#f_again")) $("#f_again").onclick = () => { again = true; form.requestSubmit(); again = false; };
     form.addEventListener("submit", e => {
       e.preventDefault();
@@ -890,6 +1017,7 @@ function expenseForm(x, preset){
       if (daily) pickedDay = rec.date === today() ? "" : rec.date;
       save(); close(); route(); toast(T("Expense added"));
       if (again) expenseForm(null, {date:rec.date, category:rec.category});
+      if (receipt && receipt.next) receipt.next();
     });
   });
 }
@@ -947,6 +1075,10 @@ function renderSetup(sec){
   const cc = $("#copyCode"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText(familyCode).then(() => toast(T("Copied")), () => {}); } catch(e) {} };
   const us = $("#upStash"); if (us) us.onclick = () => { let st = null; try { st = JSON.parse(localStorage.getItem(STASH_KEY)); } catch(e) {} if (!st) return; us.disabled = true;
     uploadAll(st.expenses || [], st.history || []).then(() => { try { localStorage.removeItem(STASH_KEY); } catch(e) {} toast(T("Uploaded")); route(); }, e => { us.disabled = false; onCloudErr(e); }); };
+  sec.insertAdjacentHTML("beforeend", `<div class="panel" style="display:grid;gap:10px"><h2>${T("Receipt reading")} ${claudeKey() ? `<small>✓ ${T("Key saved on this phone")}</small>` : ""}</h2>${KEY_HELP()}
+    <div class="toolbar">${claudeKey() ? `<button class="btn danger" id="keyDel">${T("Remove key")}</button>` : `<button class="btn primary" id="keyAdd">${T("Claude API key")}</button>`}</div></div>`);
+  if ($("#keyAdd")) $("#keyAdd").onclick = () => keySheet(() => { route(); toast(T("Saved")); });
+  if ($("#keyDel")) $("#keyDel").onclick = e => armDelete(e.target, () => { try { localStorage.removeItem(CLAUDE_KEY); } catch(err) {} route(); }, T("Claude API key"));
   sec.insertAdjacentHTML("beforeend", `
   <div class="grid2">
     <div class="panel"><h2>${T("Wedding details")}</h2>
