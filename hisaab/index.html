@@ -219,6 +219,7 @@ label{font-weight:600}
 .fab{min-height:60px;font-size:19px;padding:0 24px}
 nav.tabs a::before{display:block;font-size:22px;line-height:1.1;margin-bottom:2px}
 nav.tabs a[href="#overview"]::before{content:"🏠"}
+nav.tabs a[href="#daily"]::before{content:"📅"}
 nav.tabs a[href="#expenses"]::before{content:"🧾"}
 nav.tabs a[href="#history"]::before{content:"🕘"}
 nav.tabs a[href="#setup"]::before{content:"⚙️"}
@@ -226,6 +227,27 @@ nav.tabs a[href="#setup"]::before{content:"⚙️"}
 nav.tabs a{font-size:15px;font-weight:700}
 nav.tabs a[aria-current="page"]{background:color-mix(in srgb,var(--kumkum) 8%,transparent)}
 @media (max-width:719px){main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px)) !important}}
+@media (max-width:719px){nav.tabs a{padding-inline:2px;font-size:14px;letter-spacing:-.01em;min-width:0}}
+/* Daily tab */
+.daynav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.daynav .btn{padding:0;font-size:26px}
+.daypick{position:relative;display:grid;place-items:center;align-content:center;gap:0;min-height:56px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:center;cursor:pointer}
+.daypick b{font-size:19px;line-height:1.2}
+.daypick span{font-size:14px;color:var(--muted)}
+.daypick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.daypick:focus-within{outline:2px solid var(--haldi);outline-offset:2px}
+.tiles.two .tile:first-child{grid-column:auto}
+.dgrp{display:grid;gap:2px}
+.dgrp h3{font-size:18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dgrp h3 span:first-child{min-width:0;overflow-wrap:anywhere}
+.dgrp .sm{font-size:14px;color:var(--muted)}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-top:1px dashed var(--line)}
+.drow .ed{font:inherit;color:inherit;background:none;border:0;padding:10px 0;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;cursor:pointer;min-width:0}
+.drow .ed>span:first-child{min-width:0;overflow-wrap:anywhere}
+.drow .ed b{flex:none}
+.drow small{display:block;font-size:14px;color:var(--kumkum)}
+.drow .rm{font:inherit;font-size:18px;color:var(--muted);background:none;border:0;min-height:44px;cursor:pointer}
+.dgrp>.btn{margin-top:8px;width:100%}
 .confirm-ov{position:fixed;inset:0;z-index:40;background:rgba(20,6,8,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .confirm{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:100%;max-width:420px;display:grid;gap:14px;box-shadow:0 12px 40px rgba(20,6,8,.35)}
 .confirm h3{font-size:21px;font-family:var(--body);font-weight:700}
@@ -251,6 +273,7 @@ nav.tabs a[aria-current="page"]{background:color-mix(in srgb,var(--kumkum) 8%,tr
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
     <a href="#overview">Overview</a>
+    <a href="#daily">Daily</a>
     <a href="#expenses">Expenses</a>
     <a href="#history">History</a>
     <a href="#setup">Setup</a>
@@ -269,13 +292,17 @@ const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36
 const inrFmt = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0});
 const inr = n => inrFmt.format(Math.round(+n || 0));
 const lakh = n => { n = +n||0; if (Math.abs(n) >= 1e7) return "₹" + (n/1e7).toFixed(2).replace(/\.?0+$/,"") + " Cr"; if (Math.abs(n) >= 1e5) return "₹" + (n/1e5).toFixed(2).replace(/\.?0+$/,"") + " L"; return inr(n); };
-const today = () => new Date().toISOString().slice(0,10);
+const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const today = () => isoDay(new Date()); // the phone's own day, not UTC, so late-evening and early-morning entries land on the right date
 const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString(lang === "gu" ? "gu-IN" : "en-IN", {day:"numeric", month:"short", year:"numeric"}) : "";
 
 const LANG_KEY = KEY + ".lang";
 let lang = "gu";
 try { lang = localStorage.getItem(LANG_KEY) || "gu"; } catch(e) {}
 const GU = {
+"Daily":"રોજનો","Previous day":"આગલો દિવસ","Next day":"પછીનો દિવસ","Choose a date":"તારીખ પસંદ કરો","Yesterday":"ગઈકાલ","Spent this day":"આ દિવસનો ખર્ચ","This month":"આ મહિને","payments":"ચૂકવણી","payment":"ચૂકવણી",
+"Add another payment":"બીજી ચૂકવણી ઉમેરો","Nothing added for this day. Tap Add expense for each shop you paid.":"આ દિવસે કંઈ ઉમેર્યું નથી. દરેક દુકાનની ચૂકવણી માટે ખર્ચ ઉમેરો દબાવો.",
+"All days":"બધા દિવસ","tap a day to open it":"દિવસ ખોલવા દબાવો","Save and add another":"સેવ કરો અને બીજો ઉમેરો","in all":"અત્યાર સુધી કુલ",
 "Overview":"સારાંશ","Expenses":"ખર્ચ","Chandlo":"ચાંદલો","Setup & Export":"સેટઅપ અને ડાઉનલોડ","Setup":"સેટઅપ",
 "Total budget":"કુલ બજેટ","Paid to":"કોને ચૂકવ્યા","Payment":"ચૂકવણી","Part paid":"થોડા ચૂકવ્યા","Not paid yet":"હજુ નથી ચૂકવ્યા","Save":"સેવ કરો","Enter the amount.":"રકમ લખો.","Pick a category.":"પ્રકાર પસંદ કરો.","Choose (optional, else Other)":"પસંદ કરો (ખાલી રાખો તો અન્ય)","Shared family book":"પરિવારનો સહિયારો હિસાબ","Enter the family code to open the shared book.":"સહિયારો હિસાબ ખોલવા પરિવાર કોડ લખો.","Family code":"પરિવાર કોડ","Family PIN":"પરિવાર PIN","Yes":"હા","No, go back":"ના, પાછા જાઓ","Delete this?":"આ કાઢી નાખવું છે?","This cannot be undone.":"પછી પાછું નહીં આવે.","Yes, delete":"હા, કાઢો","Save these changes?":"આ ફેરફાર સેવ કરવા છે?","Yes, save":"હા, સેવ કરો","paid":"ચૂકવેલ","Wrong PIN. Check it with Deep.":"ખોટો PIN. દીપ પાસેથી તપાસો.","Enter the 4-digit family PIN to open the shared book.":"સહિયારો હિસાબ ખોલવા 4 આંકડાનો પરિવાર PIN લખો.","Type the 4 digits of the family PIN.":"પરિવાર PIN ના 4 આંકડા લખો.","Too many wrong PINs. Try again in 10 minutes.":"ઘણી વાર ખોટો PIN. 10 મિનિટ પછી ફરી પ્રયત્ન કરો.","No family book has that PIN. Check it with Deep.":"આ PIN નો કોઈ હિસાબ નથી. દીપ પાસેથી તપાસો.","Could not connect. Check the internet and try again.":"જોડાઈ શકાયું નહીં. ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો.","Copy PIN":"PIN કૉપિ","Share this PIN with family on WhatsApp. Anyone with it can see and add entries.":"આ PIN પરિવારને WhatsApp પર મોકલો. PIN હોય તે બધા જોઈ અને ઉમેરી શકે.","Only Deep needs to start the book once. Everyone else types the PIN Deep sends.":"હિસાબ ફક્ત દીપે એક જ વાર શરૂ કરવાનો છે. બાકી બધા દીપે મોકલેલો PIN લખે.","Open book":"હિસાબ ખોલો","Start a new family book":"નવો પરિવાર હિસાબ શરૂ કરો","That code is too short. Check it and try again.":"કોડ બહુ ટૂંકો છે. તપાસીને ફરી લખો.","Only Deep needs to start the book once. Everyone else types the code Deep sends.":"હિસાબ ફક્ત દીપે એક જ વાર શરૂ કરવાનો છે. બાકી બધા દીપે મોકલેલો કોડ લખે.","Live":"ચાલુ","Offline, will sync":"ઓફલાઇન, પછી સિંક થશે","Connecting…":"જોડાય છે…","Sync error":"સિંકમાં ભૂલ","Share this code with family on WhatsApp. Anyone with it can see and add entries.":"આ કોડ પરિવારને WhatsApp પર મોકલો. કોડ હોય તે બધા જોઈ અને ઉમેરી શકે.","Send on WhatsApp":"WhatsApp પર મોકલો","Copy code":"કોડ કૉપિ","Leave this book on this phone":"આ ફોન પરથી હિસાબ છોડો","Upload this phone's earlier entries":"આ ફોનની જૂની નોંધો ઉપલોડ કરો","Uploaded":"ઉપલોડ થયું","Everyone sees the same entries and history.":"બધાને એક જ નોંધો અને ઇતિહાસ દેખાય છે.","History":"ઇતિહાસ","Who is using this phone?":"આ ફોન કોણ વાપરે છે?","Your name is saved on this phone and shown next to every entry you add, change or delete.":"તમારું નામ આ ફોનમાં સેવ થશે અને તમે ઉમેરો, બદલો કે કાઢો તે દરેક નોંધ સાથે દેખાશે.","Your name":"તમારું નામ","Continue":"આગળ વધો","Enter your name.":"તમારું નામ લખો.","added":"ઉમેર્યું","edited":"બદલ્યું","deleted":"કાઢી નાખ્યું","marked paid":"ચૂકવેલ કર્યું","by":"દ્વારા","Everyone":"બધા","No history yet. Every add, change and delete will show here with the name of who did it.":"હજુ કોઈ ઇતિહાસ નથી. દરેક ઉમેરો, ફેરફાર અને કાઢવાનું અહીં કરનારના નામ સાથે દેખાશે.","You are":"તમે છો","Change name":"નામ બદલો","History (.csv)":"ઇતિહાસ (.csv)","Added by":"ઉમેરનાર","was":"પહેલાં","Total expense":"કુલ ખર્ચ","of total":"કુલમાંથી","Nothing added yet":"હજુ કંઈ ઉમેર્યું નથી","tap a category to see its expenses":"પ્રકાર પર ટેપ કરી તેના ખર્ચ જુઓ","Entries":"નોંધ","Share":"હિસ્સો","No expenses yet.":"હજુ કોઈ ખર્ચ નથી.","Booked so far":"અત્યાર સુધી નક્કી","Paid":"ચૂકવેલ","Still to pay":"બાકી ચૂકવણી","Chandlo received":"મળેલ ચાંદલો",
 "set per category below":"નીચે દરેક પ્રકાર મુજબ","Type budgets in the table below":"નીચેના કોઠામાં બજેટ લખો","left in budget":"બજેટમાં બાકી","over budget":"બજેટ કરતાં વધુ",
@@ -601,7 +628,7 @@ function renderHeader(){
   } else cd.innerHTML = "";
 }
 
-const VIEWS = {overview:renderOverview, expenses:renderExpenses, history:renderHistory, setup:renderSetup};
+const VIEWS = {overview:renderOverview, daily:renderDaily, expenses:renderExpenses, history:renderHistory, setup:renderSetup};
 const ui = {q:"", fk:"", fs:"", fst:"", vq:"", vdir:""};
 try { Object.assign(ui, JSON.parse(sessionStorage.getItem(KEY + ".ui") || "{}")); } catch(e) {}
 const keepUi = () => { try { sessionStorage.setItem(KEY + ".ui", JSON.stringify(ui)); } catch(e) {} };
@@ -653,7 +680,7 @@ function renderOverview(sec){
     </div>`);
 }
 
-function addFab(sec){ sec.insertAdjacentHTML("beforeend", `<button class="fab" id="fab" type="button" aria-label="${T("Add expense")}"><span>+</span>${T("Add expense")}</button>`); $("#fab").onclick = () => withName(() => expenseForm()); }
+function addFab(sec, preset){ sec.insertAdjacentHTML("beforeend", `<button class="fab" id="fab" type="button" aria-label="${T("Add expense")}"><span>+</span>${T("Add expense")}</button>`); $("#fab").onclick = () => withName(() => expenseForm(null, preset && preset())); }
 
 function opts(list, sel, all){ return (all ? `<option value="">${T(all)}</option>` : "") + list.map(o => `<option value="${esc(o.id)}"${o.id === sel ? " selected" : ""}>${esc(o.budget !== undefined ? cname(o) : T(o.en))}</option>`).join(""); }
 
@@ -689,7 +716,60 @@ function renderExpenses(sec){
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.edit) withName(() => expenseForm(state.expenses.find(x => x.id === b.dataset.edit)));
     if (b.dataset.pay) withName(() => { const x = state.expenses.find(x => x.id === b.dataset.pay); const was = x.paid; x.paid = x.amount; logH("marked paid", x, inr(was) + " → " + inr(x.amount)); cloudPutExpense(x); save(); draw(); toast(T("Marked as paid") + ": " + (x.vendor || "")); });
-    if (b.dataset.del) { const d0 = state.expenses.find(x => x.id === b.dataset.del); armDelete(b, () => withName(() => { const x = state.expenses.find(x => x.id === b.dataset.del); if (!x) return; logH("deleted", x); cloudDelExpense(x.id); state.expenses = state.expenses.filter(y => y.id !== x.id); save(); draw(); toast(T("Expense deleted")); }), d0 ? `<div><b>${inr(d0.amount)}</b> · ${esc(cname(cat(d0.category)))}${d0.vendor ? " · " + esc(d0.vendor) : ""}</div>` : ""); }
+    if (b.dataset.del) deleteExpense(b.dataset.del, draw);
+  });
+}
+
+function deleteExpense(id, after){
+  const d0 = state.expenses.find(x => x.id === id);
+  armDelete(null, () => withName(() => { const x = state.expenses.find(x => x.id === id); if (!x) return; logH("deleted", x); cloudDelExpense(id); state.expenses = state.expenses.filter(y => y.id !== id); save(); after(); toast(T("Expense deleted")); }),
+    d0 ? `<div><b>${inr(d0.amount)}</b> · ${esc(cname(cat(d0.category)))}${d0.vendor ? " · " + esc(d0.vendor) : ""}</div>` : "");
+}
+
+// Daily tab: the same expenses as everywhere else, one day at a time, grouped by category
+let pickedDay = ""; // "" follows today, so a tab left open overnight moves on by itself
+const shiftDay = (d, n) => { const t = new Date(d + "T12:00:00"); t.setDate(t.getDate() + n); return isoDay(t); };
+const dayName = d => d === today() ? T("Today") : d === shiftDay(today(), -1) ? T("Yesterday") : new Date(d + "T00:00:00").toLocaleDateString(lang === "gu" ? "gu-IN" : "en-IN", {weekday:"long"});
+const nPay = n => `${n} ${T(n === 1 ? "payment" : "payments")}`;
+function goDay(d){ pickedDay = d === today() ? "" : d; route(); }
+function renderDaily(sec){
+  const d = pickedDay || today();
+  const list = state.expenses.filter(x => x.date === d);
+  const t = totals(list), month = totals(state.expenses.filter(x => (x.date || "").slice(0, 7) === d.slice(0, 7)));
+  const byCat = new Map(); list.forEach(x => { if (!byCat.has(x.category)) byCat.set(x.category, []); byCat.get(x.category).push(x); });
+  const groups = [...byCat].map(([id, l]) => ({id, l, total:totals(l).amount})).sort((a, b) => b.total - a.total);
+  const byDay = new Map(); state.expenses.forEach(x => { if (x.date) byDay.set(x.date, [...(byDay.get(x.date) || []), x]); });
+  const days = [...byDay].sort((a, b) => b[0].localeCompare(a[0]));
+  const monthName = d.slice(0, 7) === today().slice(0, 7) ? T("This month") : new Date(d + "T00:00:00").toLocaleDateString(lang === "gu" ? "gu-IN" : "en-IN", {month:"long", year:"numeric"});
+  sec.insertAdjacentHTML("beforeend", `
+  <div class="daynav">
+    <button class="btn" type="button" id="dPrev" aria-label="${T("Previous day")}">‹</button>
+    <label class="daypick"><b>${dayName(d)}</b><span>${fmtDate(d)}</span><input type="date" id="dPick" value="${d}" max="${today()}" aria-label="${T("Choose a date")}"></label>
+    <button class="btn" type="button" id="dNext" aria-label="${T("Next day")}" ${d >= today() ? "disabled" : ""}>›</button>
+  </div>
+  <div class="tiles two">
+    <div class="tile"><div class="lbl">${T("Spent this day")}</div><div class="val num">${inr(t.amount)}</div><div class="sub">${nPay(list.length)}${t.due ? ` · <span style="color:var(--kumkum)">${T("To pay")} ${inr(t.due)}</span>` : ""}</div></div>
+    <div class="tile"><div class="lbl">${monthName}</div><div class="val num">${inr(month.amount)}</div></div>
+  </div>
+  ${groups.length ? groups.map(g => { const all = state.expenses.filter(x => x.category === g.id); return `<div class="panel dgrp">
+    <h3><span>${esc(cname(cat(g.id)))}</span><span class="num">${inr(g.total)}</span></h3>
+    <div class="sm num">${nPay(g.l.length)}${all.length > g.l.length ? ` · ${T("in all")} ${inr(totals(all).amount)}` : ""}</div>
+    ${g.l.map(x => { const due = Math.max(0, x.amount - x.paid); return `<div class="drow"><button type="button" class="ed" data-edit="${esc(x.id)}"><span>${esc(x.vendor || x.desc || "–")}${due ? `<small class="num">${T("To pay")} ${inr(due)}</small>` : ""}</span><b class="num">${inr(x.amount)}</b></button><button type="button" class="rm" data-del="${esc(x.id)}" aria-label="${T("Delete")}">✕</button></div>`; }).join("")}
+    <button type="button" class="btn small" data-more-in="${esc(g.id)}">+ ${T("Add another payment")}</button></div>`; }).join("")
+  : `<div class="panel empty">${T("Nothing added for this day. Tap Add expense for each shop you paid.")}</div>`}
+  ${days.length ? `<div class="panel"><h2>${T("All days")} <small>${T("tap a day to open it")}</small></h2><div class="catlist">${days.map(([k, l]) => `<a class="catrow" href="#daily" data-day="${esc(k)}">
+    <span class="nm">${fmtDate(k)}</span><span class="tt num">${inr(totals(l).amount)}</span><span class="sm">${nPay(l.length)} · ${esc([...new Set(l.map(x => cname(cat(x.category))))].join(", "))}</span></a>`).join("")}</div></div>` : ""}`);
+  addFab(sec, () => ({date:d}));
+  $("#dPrev").onclick = () => goDay(shiftDay(d, -1));
+  $("#dNext").onclick = () => goDay(shiftDay(d, 1));
+  $("#dPick").addEventListener("click", e => { try { e.target.showPicker(); } catch(err) {} });
+  $("#dPick").addEventListener("change", e => { if (e.target.value) goDay(e.target.value); });
+  sec.addEventListener("click", e => {
+    const b = e.target.closest("[data-edit],[data-del],[data-more-in],[data-day]"); if (!b) return;
+    if (b.dataset.day) { e.preventDefault(); goDay(b.dataset.day); scrollTo(0, 0); }
+    else if (b.dataset.edit) expenseForm(state.expenses.find(x => x.id === b.dataset.edit));
+    else if (b.dataset.del) deleteExpense(b.dataset.del, route);
+    else expenseForm(null, {date:d, category:b.dataset.moreIn});
   });
 }
 
@@ -729,9 +809,11 @@ function parseAmt(v){
   const s = String(v || "").replace(/[\u0AE6-\u0AEF]/g, d => d.charCodeAt(0) - 0x0AE6).replace(/[\u0966-\u096F]/g, d => d.charCodeAt(0) - 0x0966).replace(/[^0-9.]/g, "");
   return Math.max(0, Math.round(parseFloat(s) || 0));
 }
-function expenseForm(x){
+// preset (from the Daily tab): {date, category} to start a new entry with
+function expenseForm(x, preset){
   const isNew = !x;
-  x = x || {date:today(), category: ui.fk || "", vendor:"", desc:"", amount:"", paid:"", side:"groom", mode:"", due:"", notes:""};
+  const daily = isNew && !!preset;
+  x = x || Object.assign({date:today(), category: daily ? "" : ui.fk || "", vendor:"", desc:"", amount:"", paid:"", side:"groom", mode:"", due:"", notes:""}, preset);
   let pay = isNew ? "full" : (x.paid >= x.amount && x.amount ? "full" : x.paid > 0 ? "part" : "none");
   sheet(`<h2>${isNew ? T("Add expense") : T("Edit expense")}</h2>
     <label>${T("Amount (₹)")}<input id="f_amount" class="amtin num" type="text" inputmode="numeric" autocomplete="off" value="${x.amount ? esc(inr(x.amount).replace("₹", "")) : ""}" placeholder="0"></label>
@@ -744,7 +826,9 @@ function expenseForm(x){
     <div style="display:grid;gap:6px"><span class="flbl">${T("Payment")}</span>
       <div class="seg" id="f_pay">${[["full","Paid in full"],["part","Part paid"],["none","Not paid yet"]].map(([k,l]) => `<button type="button" data-p="${k}" aria-pressed="${k === pay}">${T(l)}</button>`).join("")}</div>
       <label id="f_partwrap" ${pay === "part" ? "" : "hidden"}>${T("Paid so far (₹)")}<input id="f_paid" class="num" type="text" inputmode="numeric" autocomplete="off" value="${pay === "part" && x.paid ? esc(inr(x.paid).replace("₹", "")) : ""}" placeholder="0"></label></div>
+    ${daily || !isNew ? `<label>${T("Date")}<input id="f_date" type="date" value="${esc(x.date)}"></label>` : ""}
     <p id="f_err" style="color:var(--kumkum);margin:0" hidden></p>
+    ${daily ? `<button class="btn" type="button" id="f_again">${T("Save and add another")}</button>` : ""}
     <div class="foot"><button type="button" class="btn" data-close>${T("Cancel")}</button><button class="btn primary" type="submit">${isNew ? T("Save") : T("Save changes")}</button></div>`,
   (form, close) => {
     ["#f_amount", "#f_paid"].forEach(q => $(q).addEventListener("blur", e => { const v = parseAmt(e.target.value); e.target.value = v ? inr(v).replace("₹", "") : ""; }));
@@ -774,6 +858,8 @@ function expenseForm(x){
       return {id: more || "other"};
     };
     form.querySelectorAll("#f_pay button").forEach(b => b.onclick = () => { pay = b.dataset.p; form.querySelectorAll("#f_pay button").forEach(o => o.setAttribute("aria-pressed", o === b)); $("#f_partwrap").hidden = pay !== "part"; if (pay === "part") $("#f_paid").focus(); });
+    let again = false;
+    if ($("#f_again")) $("#f_again").onclick = () => { again = true; form.requestSubmit(); again = false; };
     form.addEventListener("submit", e => {
       e.preventDefault();
       const err = $("#f_err"), fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
@@ -784,12 +870,12 @@ function expenseForm(x){
       if ($("#f_cat").value === "other") { const pk = pickedCat(); catSel = pk.id; made = pk.made || null; }
       const paid = pay === "full" ? amount : pay === "none" ? 0 : parseAmt($("#f_paid").value);
       if (paid > amount) return fail(T("Paid is more than the total. Check both amounts.") + ` (${inr(paid)} > ${inr(amount)})`, $("#f_paid"));
-      const rec = {amount, paid, category:catSel, vendor:$("#f_vendor").value.trim(), side:"groom"};
+      const rec = {amount, paid, category:catSel, vendor:$("#f_vendor").value.trim(), side:"groom", date:($("#f_date") && $("#f_date").value) || x.date};
       const keepCat = () => { if (made && !state.categories.some(c => c.id === made.id)) { insertCat(state.categories, made); cloudPutMeta(); toast(T("Category added")); } };
       if (isNew) { keepCat(); const nx = Object.assign({id:uid(), by:who, at:new Date().toISOString(), date:today(), desc:"", mode:"", due:"", notes:""}, rec); state.expenses.push(nx); cloudPutExpense(nx); logH("added", nx); }
       else {
         if (made) insertCat(state.categories, made);
-        const chl = ["amount","paid","vendor","category"].filter(k => String(x[k] ?? "") !== String(rec[k] ?? "")).map(k => k === "amount" || k === "paid" ? `${T(k === "amount" ? "Amount" : "Paid")}: ${inr(x[k])} → ${inr(rec[k])}` : k === "category" ? `${T("Category")}: ${cname(cat(x.category))} → ${cname(cat(rec.category))}` : `${T("Paid to")}: ${x[k] || "–"} → ${rec[k] || "–"}`);
+        const chl = ["amount","paid","vendor","category","date"].filter(k => String(x[k] ?? "") !== String(rec[k] ?? "")).map(k => k === "amount" || k === "paid" ? `${T(k === "amount" ? "Amount" : "Paid")}: ${inr(x[k])} → ${inr(rec[k])}` : k === "category" ? `${T("Category")}: ${cname(cat(x.category))} → ${cname(cat(rec.category))}` : k === "date" ? `${T("Date")}: ${fmtDate(x.date)} → ${fmtDate(rec.date)}` : `${T("Paid to")}: ${x[k] || "–"} → ${rec[k] || "–"}`);
         const dropMade = () => { if (made) state.categories = state.categories.filter(c => c !== made); };
         if (!chl.length) { dropMade(); close(); return; }
         askConfirm({title: T("Save these changes?"), body: chl.map(c => `<div>${esc(c)}</div>`).join(""), ok: T("Yes, save")}).then(y => {
@@ -801,7 +887,9 @@ function expenseForm(x){
         });
         return;
       }
-      save(); close(); route(); toast(isNew ? T("Expense added") : T("Expense saved"));
+      if (daily) pickedDay = rec.date === today() ? "" : rec.date;
+      save(); close(); route(); toast(T("Expense added"));
+      if (again) expenseForm(null, {date:rec.date, category:rec.category});
     });
   });
 }
